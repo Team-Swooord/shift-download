@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SHIFT - Download</title>
+
+<!-- Open Graph (공유 미리보기) -->
+<meta property="og:title" content="SHIFT">
+<meta property="og:description" content="같이 SHIFT 한 판 하실래요?">
+<meta property="og:type" content="website">
+<!-- <meta property="og:image" content="https://your-domain.com/og-image.png"> -->
+<!-- <meta property="og:url" content="https://your-domain.com/download/"> -->
+
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    background: #0a0a0f;
+    color: #e0e0e0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    text-align: center;
+  }
+  .container { padding: 2rem; max-width: 400px; }
+  h1 { font-size: 2.5rem; color: #ff00ff; margin-bottom: 0.5rem; }
+  p { font-size: 1.1rem; margin-bottom: 2rem; color: #aaa; }
+  .btn {
+    display: inline-block;
+    padding: 14px 32px;
+    background: #ff00ff;
+    color: #fff;
+    text-decoration: none;
+    border-radius: 8px;
+    font-size: 1.1rem;
+    font-weight: bold;
+  }
+  .sub { margin-top: 1.5rem; font-size: 0.85rem; color: #666; }
+</style>
+
+<script>
+(function() {
+  // ── 스토어 URL (출시 후 실제 URL로 교체) ──
+  var PLAY_STORE  = 'https://play.google.com/store/apps/details?id=com.CYSBAND.SHIFT';
+  var APP_STORE   = 'https://apps.apple.com/app/id6757171651';
+  var FALLBACK    = PLAY_STORE;  // PC 등 기타 플랫폼
+
+  var ua = navigator.userAgent || '';
+
+  if (/android/i.test(ua)) {
+    window.location.replace(PLAY_STORE);
+  } else if (/iPad|iPhone|iPod|Macintosh/i.test(ua) && 'ontouchend' in document) {
+    window.location.replace(APP_STORE);
+  } else if (/iPhone|iPad|iPod/i.test(ua)) {
+    window.location.replace(APP_STORE);
+  }
+  // PC 등은 리다이렉트하지 않고 페이지 표시
+})();
+</script>
+</head>
+<body>
+  <div class="container">
+    <h1>SHIFT</h1>
+    <p>같이 SHIFT 한 판 하실래요?</p>
+    <a class="btn" id="downloadBtn" href="#">다운로드</a>
+    <p class="sub">자동으로 이동하지 않으면 위 버튼을 눌러주세요.</p>
+  </div>
+
+  <script>
+  (function() {
+    var PLAY_STORE = 'https://play.google.com/store/apps/details?id=com.CYSBAND.SHIFT';
+    var APP_STORE  = 'https://apps.apple.com/app/id6757171651';
+
+    var ua = navigator.userAgent || '';
+    var btn = document.getElementById('downloadBtn');
+
+    if (/android/i.test(ua)) {
+      btn.href = PLAY_STORE;
+      btn.textContent = 'Google Play에서 다운로드';
+    } else if (/iPad|iPhone|iPod/i.test(ua) || (/Macintosh/i.test(ua) && 'ontouchend' in document)) {
+      btn.href = APP_STORE;
+      btn.textContent = 'App Store에서 다운로드';
+    } else {
+      // PC: 두 스토어 모두 표시
+      btn.href = PLAY_STORE;
+      btn.textContent = 'Google Play';
+      var iosBtn = btn.cloneNode(true);
+      iosBtn.href = APP_STORE;
+      iosBtn.textContent = 'App Store';
+      iosBtn.style.marginLeft = '12px';
+      btn.parentNode.insertBefore(iosBtn, btn.nextSibling);
+    }
+  })();
+  </script>
+</body>
+</html>
